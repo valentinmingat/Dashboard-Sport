@@ -1,10 +1,11 @@
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts'
+import { RESULT_COLORS } from '../lib/resultColors'
 
-const COLORS = { Bon: '#10b981', Neutre: '#f97316', Mauvais: '#dc2626' }
+const RESULT_KEYS = ['Bon', 'Neutre', 'Mauvais']
 
 export default function ResultDonut({ counts }) {
   const total = counts.Bon + counts.Neutre + counts.Mauvais
-  const data = ['Bon', 'Neutre', 'Mauvais'].map((k) => ({ name: k, value: counts[k] })).filter((d) => d.value > 0)
+  const data = RESULT_KEYS.map((k) => ({ name: k, value: counts[k] })).filter((d) => d.value > 0)
   const hasData = total > 0
 
   return (
@@ -12,6 +13,14 @@ export default function ResultDonut({ counts }) {
       <div className="relative h-28 w-28 shrink-0 text-slate-200 dark:text-neutral-700">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
+            <defs>
+              {RESULT_KEYS.map((k) => (
+                <linearGradient key={k} id={`result-gradient-${k}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" style={{ stopColor: RESULT_COLORS[k].from }} />
+                  <stop offset="100%" style={{ stopColor: RESULT_COLORS[k].to }} />
+                </linearGradient>
+              ))}
+            </defs>
             <Pie
               data={hasData ? data : [{ name: 'vide', value: 1 }]}
               dataKey="value"
@@ -23,7 +32,7 @@ export default function ResultDonut({ counts }) {
               endAngle={-270}
             >
               {hasData
-                ? data.map((d) => <Cell key={d.name} fill={COLORS[d.name]} />)
+                ? data.map((d) => <Cell key={d.name} fill={`url(#result-gradient-${d.name})`} />)
                 : [<Cell key="empty" fill="currentColor" />]}
             </Pie>
           </PieChart>
@@ -34,10 +43,10 @@ export default function ResultDonut({ counts }) {
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1.5">
-        {['Bon', 'Neutre', 'Mauvais'].map((k) => (
+        {RESULT_KEYS.map((k) => (
           <div key={k} className="flex items-center justify-between text-sm">
             <span className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COLORS[k] }} />
+              <span className={`h-2.5 w-2.5 rounded-full ${RESULT_COLORS[k].dot}`} />
               {k}
             </span>
             <span className="font-semibold text-slate-700 dark:text-slate-200">

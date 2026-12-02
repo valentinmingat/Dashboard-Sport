@@ -6,12 +6,8 @@ import NumberStepper from './NumberStepper'
 import { SESSION_TYPES, RESULTS } from '../data/seed'
 import { formatLong, todayISO } from '../lib/format'
 import { SESSION_COLORS } from '../lib/sessionColors'
+import { RESULT_COLORS } from '../lib/resultColors'
 
-const RESULT_COLORS = {
-  Bon: 'bg-emerald-500 text-white',
-  Neutre: 'bg-orange-500 text-white',
-  Mauvais: 'bg-red-600 text-white',
-}
 
 const EMPTY = {
   stretching: false,
@@ -90,7 +86,7 @@ export default function EntryForm({ date, initial, dateEditable = false, existin
       </Field>
 
       <Field label="Résultat du jour">
-        <SegmentedControl options={RESULTS} value={form.result} onChange={(v) => set({ result: v })} colorFor={(o) => RESULT_COLORS[o]} />
+        <SegmentedControl options={RESULTS} value={form.result} onChange={(v) => set({ result: v })} colorFor={(o) => RESULT_COLORS[o].chip} />
       </Field>
 
       <Field label="Notes">
