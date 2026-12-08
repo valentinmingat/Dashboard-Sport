@@ -1,4 +1,4 @@
-export default function SegmentedControl({ options, value, onChange, colorFor, multiple = false }) {
+export default function SegmentedControl({ options, value, onChange, colorFor, labelFor, multiple = false }) {
   const isActive = (opt) => (multiple ? value.includes(opt) : value === opt)
   const select = (opt) => {
     if (!multiple) onChange(opt)
@@ -20,7 +20,7 @@ export default function SegmentedControl({ options, value, onChange, colorFor, m
                 : 'bg-slate-100 text-slate-500 dark:bg-neutral-800 dark:text-slate-400'
             }`}
           >
-            {opt}
+            {labelFor ? labelFor(opt) : opt}
           </button>
         )
       })}

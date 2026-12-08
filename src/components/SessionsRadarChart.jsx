@@ -1,22 +1,28 @@
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer } from 'recharts'
-
-const DISPLAY_LABELS = {
-  'Pecs / Épaules / Triceps': 'Pecs / Épaules / Triceps',
-  'Jambes': 'Jambes',
-  'Biceps / Dos / Abdos': 'Biceps / Dos',
-}
+import { sessionLabel } from '../data/seed'
 
 // Pecs/Épaules/Triceps is the longest label, so it goes to the top vertex
-// (the only spot with enough width to stay on one line) and swaps places
-// with Jambes, which fits fine at a side vertex.
+// (the only spot with enough width to stay on one line); Jambes / Abdos and
+// Biceps / Dos take the two lower vertices.
 const ORDER = ['Pecs / Épaules / Triceps', 'Jambes', 'Biceps / Dos / Abdos']
+const FONT_SIZE = 14
+const EDGE = 2
+
+let measureContext
+function textWidth(text) {
+  measureContext ??= document.createElement('canvas').getContext('2d')
+  measureContext.font = `${FONT_SIZE}px ${getComputedStyle(document.body).fontFamily}`
+  return measureContext.measureText(text).width
+}
 
 // The two lower labels sit centered under their vertex instead of beside it,
-// so they never run past the edge of the card, even with two-digit counts.
-function AngleTick({ x, y, cy, payload }) {
+// and slide inwards on narrow screens, so they never run past the card edge.
+function AngleTick({ x, y, cx, cy, payload }) {
   const below = y > cy
+  const half = textWidth(String(payload.value)) / 2 + EDGE
+  const left = below ? Math.min(Math.max(x, half), 2 * cx - half) : x
   return (
-    <text x={x} y={below ? y + 14 : y} textAnchor="middle" fontSize={14} className="fill-slate-400">
+    <text x={left} y={below ? y + 14 : y} textAnchor="middle" fontSize={FONT_SIZE} className="fill-slate-400">
       {payload.value}
     </text>
   )
@@ -26,7 +32,7 @@ export default function SessionsRadarChart({ counts }) {
   const byType = Object.fromEntries(counts.map(({ type, count }) => [type, count]))
   const data = ORDER.map((type) => {
     const count = byType[type] ?? 0
-    return { type: `${DISPLAY_LABELS[type]} ${count}`, count }
+    return { type: `${sessionLabel(type)} ${count}`, count }
   })
 
   return (

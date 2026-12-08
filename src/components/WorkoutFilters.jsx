@@ -1,6 +1,6 @@
 import SegmentedControl from './SegmentedControl'
 import ExerciseNameInput from './ExerciseNameInput'
-import { SESSION_TYPES } from '../data/seed'
+import { SESSION_TYPES, sessionLabel } from '../data/seed'
 import { SESSION_COLORS } from '../lib/sessionColors'
 import { PERIODS, NO_FILTERS, activeFilterCount } from '../lib/workoutFilters'
 import { todayISO } from '../lib/format'
@@ -23,6 +23,7 @@ export default function WorkoutFilters({ filters, history, onChange, resultCount
           value={filters.types}
           onChange={(types) => set({ types })}
           colorFor={(o) => SESSION_COLORS[o]}
+          labelFor={sessionLabel}
         />
       </Field>
 

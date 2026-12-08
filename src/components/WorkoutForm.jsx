@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { ArrowLeftRight, History, Plus, X } from 'lucide-react'
 import SegmentedControl from './SegmentedControl'
 import ExerciseNameInput from './ExerciseNameInput'
-import { SESSION_TYPES } from '../data/seed'
+import { SESSION_TYPES, sessionLabel } from '../data/seed'
 import { SESSION_COLORS } from '../lib/sessionColors'
 import { formatDay, formatLong, formatShort, todayISO } from '../lib/format'
 import {
@@ -187,6 +187,7 @@ export default function WorkoutForm({ initial, workouts = [], history, sessionFo
             setSessionPicked(true)
           }}
           colorFor={(o) => SESSION_COLORS[o]}
+          labelFor={sessionLabel}
         />
       </Field>
 

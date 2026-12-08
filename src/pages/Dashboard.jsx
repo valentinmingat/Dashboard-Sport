@@ -3,6 +3,7 @@ import { Utensils, Moon, Flame, Trophy, Armchair, Footprints, Music, ChevronRigh
 import { useStore } from '../lib/store'
 import { average, resultCounts, currentStreak, bestStreak, stretchingRate, sessionCounts } from '../lib/stats'
 import { formatLong, todayISO } from '../lib/format'
+import { sessionLabel } from '../data/seed'
 import StatCard from '../components/StatCard'
 import ResultDonut from '../components/ResultDonut'
 import SessionsRadarChart from '../components/SessionsRadarChart'
@@ -41,7 +42,7 @@ export default function Dashboard() {
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-on-accent/70">Aujourd'hui</p>
           <p className="mt-0.5 text-base font-semibold">
-            {todayEntry?.session ? `Séance : ${todayEntry.session}` : 'Log ta journée'}
+            {todayEntry?.session ? `Séance : ${sessionLabel(todayEntry.session)}` : 'Log ta journée'}
           </p>
           <p className="mt-1 text-xs text-on-accent/80">
             {todayEntry ? 'Modifier le suivi du jour' : "Rien d'enregistré pour l'instant"}

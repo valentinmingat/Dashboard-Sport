@@ -1,6 +1,7 @@
 import { Trash2 } from 'lucide-react'
 import { formatDay } from '../lib/format'
 import { SESSION_COLORS } from '../lib/sessionColors'
+import { sessionLabel } from '../data/seed'
 import { formatSet, workoutDetail } from '../lib/workouts'
 
 const BULLET_LINE = /^(\s*)[-*•]\s+(.*)$/
@@ -20,7 +21,7 @@ export default function WorkoutCard({ workout, exerciseMatch, onEdit, onDelete }
         </button>
         <div className="flex items-center gap-2">
           <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${SESSION_COLORS[workout.session]}`}>
-            {workout.session}
+            {sessionLabel(workout.session)}
           </span>
           <button
             type="button"
