@@ -1,5 +1,6 @@
 import { Moon, Utensils, Sparkles, Trash2, Dumbbell } from 'lucide-react'
 import { formatDay } from '../lib/format'
+import { sessionLabel } from '../data/seed'
 
 const RESULT_STYLES = {
   Bon: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400',
@@ -18,7 +19,7 @@ export default function EntryCard({ entry, onEdit, onDelete }) {
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
             {entry.session && (
               <span className="flex items-center gap-1">
-                <Dumbbell size={13} /> {entry.session}
+                <Dumbbell size={13} /> {sessionLabel(entry.session)}
               </span>
             )}
             {entry.sleep != null && (

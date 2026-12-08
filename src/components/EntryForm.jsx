@@ -3,7 +3,7 @@ import { Wind, Beaker, Droplets, FlaskConical } from 'lucide-react'
 import Toggle from './Toggle'
 import SegmentedControl from './SegmentedControl'
 import NumberStepper from './NumberStepper'
-import { SESSION_TYPES, RESULTS } from '../data/seed'
+import { SESSION_TYPES, RESULTS, sessionLabel } from '../data/seed'
 import { formatLong, todayISO } from '../lib/format'
 import { SESSION_COLORS } from '../lib/sessionColors'
 import { RESULT_COLORS } from '../lib/resultColors'
@@ -66,7 +66,7 @@ export default function EntryForm({ date, initial, dateEditable = false, existin
       </Field>
 
       <Field label="Séance">
-        <SegmentedControl options={SESSION_TYPES} value={form.session} onChange={(v) => set({ session: v })} colorFor={(o) => SESSION_COLORS[o]} />
+        <SegmentedControl options={SESSION_TYPES} value={form.session} onChange={(v) => set({ session: v })} colorFor={(o) => SESSION_COLORS[o]} labelFor={sessionLabel} />
       </Field>
 
       <Field label="Repas">
